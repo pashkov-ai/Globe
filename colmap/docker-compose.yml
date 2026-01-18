@@ -1,0 +1,13 @@
+services:
+  colmap:
+    image: colmap/colmap:latest
+    volumes:
+      - .:/workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: /workspace/scripts/reconstruct.sh
